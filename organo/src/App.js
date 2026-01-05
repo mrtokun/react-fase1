@@ -49,7 +49,7 @@ function App() {
     // Não posso fazer o push abaixo porque a variável é para somente leitura!
     // colaboradores.push(colaborador);
     // Deve-se então utilizar-se o método apropriado
-    setColaboradores(...colaboradores, colaborador);
+    setColaboradores([...colaboradores, colaborador]);
   }
 
   return (
@@ -57,7 +57,13 @@ function App() {
       <Banner />
       <Formulario nomeDasEquipes={times.map(time => time.nome)} cadastrarColaborador={colaborador => adicionarColaborador(colaborador)}/>
       {/* <Formulario cadastrarColaborador={adicionarColaborador}/> */}
-      {times.map(equipe => <Equipe key={equipe.nome} nome={equipe.nome} corPrimaria={equipe.corPrimaria} corSecundaria={equipe.corSecundaria}/>)}
+      {times.map(equipe => <Equipe 
+        key={equipe.nome} 
+        nome={equipe.nome} 
+        corPrimaria={equipe.corPrimaria} 
+        corSecundaria={equipe.corSecundaria}
+        paramColaboradores={colaboradores.filter(colaborador => colaborador.time === equipe.nome)}
+      />)}
 
     </div>
   );
